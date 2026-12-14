@@ -124,9 +124,9 @@ const PROJECTS = [
   {
     title: `Kerala Essential Commodities: Price-Risk MIS`,
     cardTitle: `Kerala Essential Commodities: Price-Risk MIS`,
-    label: `Advanced Excel · MIS · Python`,
+    label: `Excel · Python · BigQuery SQL`,
     accent: `green`,
-    categories: [`excel`, `python`],
+    categories: [`excel`, `python`, `sql`],
     dataType: `real`,
     dataLabel: `Real data · Govt. of Kerala (Economics & Statistics)`,
     problemShort: `Which essential commodities and districts show the strongest price pressure, and where should analysts focus attention each month?`,
@@ -136,27 +136,28 @@ const PROJECTS = [
       icon: `chart`,
       text: `701,948 daily price records (14 districts, 72 commodities, Jan 2023 to Feb 2026) turned into a 0 to 100 risk score. In Feb 2026, dry chillies was the only Red alert: +15.0% month on month and +41.9% year on year. A backtest shows the score marks spikes in progress, not coming surges.`
     },
-    chips: [`Advanced Excel`, `MIS Reporting`, `Python / Pandas`, `Risk Scoring`, `Backtesting`, `KPI Dashboard`],
+    chips: [`Advanced Excel`, `MIS Reporting`, `Python / Pandas`, `BigQuery SQL`, `Risk Scoring`, `Backtesting`, `KPI Dashboard`],
     featured: true,
     tags: [`Excel`, `Python`, `MIS`],
     image: `images/shot-kerala.webp`,
     imageSize: [744, 973],
     imageAlt: `Excel MIS dashboard for Kerala essential commodity prices: KPI cards, top 10 price-risk alerts, risk score charts and management commentary`,
-    proves: `Advanced Excel MIS reporting on 700K+ rows, cross-checked against pandas and backtested.`,
+    proves: `Advanced Excel MIS reporting on 700K+ rows, cross-checked against pandas and backtested, with the monthly aggregation rebuilt in BigQuery SQL.`,
     github: `https://github.com/prasobh-r/Data_Analyst_Projects/tree/main/kerala-commodity-price-risk-mis`,
     problem: `Give analysts a monthly view of price pressure across Kerala's essential commodities, so attention goes to the items and districts most likely to need it. The score is a prices-only indicator of current pressure, not a shortage forecast.`,
     scope: `Daily retail prices from the Department of Economics and Statistics, Government of Kerala: 701,948 records, 3 Jan 2023 to 27 Feb 2026, 14 district headquarters, 70 commodities in 2023 and 72 from 2024. Zero missing prices, zero duplicate rows and zero non-positive prices were found. The cleaning, scoring and workbook are independent work, not official statistics.`,
-    process: `Cleaned four yearly source files into a fact table with commodity, district and date dimensions, aggregated daily prices to monthly, and built a 0-100 risk score from seven weighted components (momentum, volatility, deviation from the 12-month average, year-on-year change, district dispersion, breadth of rise, seasonal pressure). Red is 65 or above, Amber 40 or above. Weights, caps and thresholds are editable inputs on an Assumptions sheet. Delivered as an Excel workbook with a month and commodity selector, Top 10 alerts, a Watchlist with suggested actions, a group heatmap and a district view.`,
+    process: `Cleaned four yearly source files into a fact table with commodity, district and date dimensions, aggregated daily prices to monthly, and built a 0-100 risk score from seven weighted components (momentum, volatility, deviation from the 12-month average, year-on-year change, district dispersion, breadth of rise, seasonal pressure). Red is 65 or above, Amber 40 or above. Weights, caps and thresholds are editable inputs on an Assumptions sheet. Delivered as an Excel workbook with a month and commodity selector, Top 10 alerts, a Watchlist with suggested actions, a group heatmap and a district view. The monthly aggregation and two score inputs (month-on-month change and deviation from the 12-month average) were then rebuilt in Google BigQuery SQL on the same star schema, as a cloud-warehouse extension.`,
     findings: [
       `Feb 2026: dry chillies was the only Red alert (score about 75), with all 14 districts more than 10% above their own 12-month averages, a statewide pattern. Garlic and Ladies Finger were Amber.`,
       `Coconut oil rose from about ₹165/L (Jan 2023) to a peak of about ₹466 (Oct 2025), then eased to about ₹380. Volatility stayed low because the rise was steady, which is why year-on-year change and deviation from the average are scored separately from volatility.`,
       `Most repeatedly flagged commodities (Red months, Jan 2024 to Feb 2026): garlic 8, coconut (per 10 nos) 6, onion big 6, tomato 5.`,
       `Red commodities per month ranged from 0 to 10, peaking in May and Jun 2024, with no Red alerts from Feb to May 2025.`,
-      `Backtest on 1,500 scored commodity-months: Red and Amber flags were followed by a 5%+ price rise next month 29.1% and 33.0% of the time, against a 14.7% base rate. A rule using only each commodity's own history does as well, and three months after a Red flag the price was lower in 71% of cases.`
+      `Backtest on 1,500 scored commodity-months: Red and Amber flags were followed by a 5%+ price rise next month 29.1% and 33.0% of the time, against a 14.7% base rate. A rule using only each commodity's own history does as well, and three months after a Red flag the price was lower in 71% of cases.`,
+      `BigQuery rebuild (free sandbox): the star schema (1 fact + 3 dimension tables, 701,948 rows) was loaded as is. Row counts by year match the source files, with 0 missing prices, 0 non-positive prices and 0 duplicate keys. The signals table holds 2,694 commodity-months, and a Tomato spot-check (Dec 2025 to Feb 2026) matches the Excel model.`
     ],
     rigor: {
       heading: `Validation & Limits`,
-      text: `The scoring was built independently in Excel formulas and in pandas, and all 1,560 scored commodity-months matched. About 120,000 formulas recalculated in LibreOffice with zero errors. The backtest is in-sample (weights were calibrated on the same period) and shows little ability to time rises within a commodity or to rank commodities month by month, so the score is a monitoring tool, not a predictor. Other limits: prices only (no arrivals, stock or rainfall), so supply stress is inferred from proxies; 89.0% of daily prices equal the previous record, so some values may be carried forward; 12 of 72 commodities are excluded for thin district coverage; weights are analyst-defined.`
+      text: `The scoring was built independently in Excel formulas and in pandas, and all 1,560 scored commodity-months matched. About 120,000 formulas recalculated in LibreOffice with zero errors. The backtest is in-sample (weights were calibrated on the same period) and shows little ability to time rises within a commodity or to rank commodities month by month, so the score is a monitoring tool, not a predictor. Other limits: prices only (no arrivals, stock or rainfall), so supply stress is inferred from proxies; 89.0% of daily prices equal the previous record, so some values may be carried forward; 12 of 72 commodities are excluded for thin district coverage; weights are analyst-defined. The BigQuery rebuild covers only the monthly aggregation, month-on-month change and 12-month deviation, and was spot-checked on one commodity. It runs in the free sandbox, where tables expire after 60 days, so the SQL files and screenshots in the repository are the lasting record.`
     },
     impact: {
       heading: `Business Use`,
